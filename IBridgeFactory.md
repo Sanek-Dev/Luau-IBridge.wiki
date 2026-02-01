@@ -4,6 +4,7 @@
 * UseEncryption: boolean - whether communication files should be encrypted and some info hashed (like players' names)
 * EncryptionKey: string - encryption key
 * HashAlgorithm: string - is an algorithm that used in hashing (default: "sha256")
+* EncryptAlgorithm: string - crypt.encrypt algorithm (default: uses executor's default)
 * AllBridges: array - all bridges created by that specific factory (bridges that were created using _:GetBridgeForPlayer_ are also listed in this array)
 ## Static methods
 * .new(paramsTable: table?) - creates new IBridgeFactory instance, can return nil<br/>
@@ -12,6 +13,7 @@
 * UseEncryption: boolean? - (Optional) Whether should encrypt data inside communication files and hash players' names (crypt lib support required), disabled by default, its recommended to enable this option
 * EncryptionKey: string - (Required if UseEncryption is true) secret key used in encryption, don't share this one
 * HashAlgorithm: string? - (Optional) If UseEncryption is true, then HashAlgorithm is an algorithm that is used in hashing, default: "sha256"
+* EncryptAlgorithm: string? - (Optional) crypt.encrypt algorithm
 * DirectoryName: string? - (Optional) Name of bridges folder (located in executor's workspace dir), default: "IBridge_Bridges"
 * FilePrefix: string? - (Optional) Prefix of communication files in bridges folder, default: "ibridge_"
 ## Instance methods
