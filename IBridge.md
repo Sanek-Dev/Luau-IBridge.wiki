@@ -1,0 +1,28 @@
+## Static methods
+* .new(factory: IBridgeFactory, fileName: string, dispatchTick: number?) - Creates a new bridge instance, you should use *IBridgeFactory:CreateBridge* or *IBridgeFactory:GetBridgeForPlayer* instead
+## Instance properties
+* Factory: IBridgeFactory - parent factory of that bridge
+* FileName: string - file name of this bridge's communication file
+* FilePath: string - full path of communication file
+* LastDispatchedId: number - id of last dispatched packet
+* DispatchThread: thread? - if *:StartDispatchThread()* was called, this is dispatch thread, read only access recommended
+* DispatchTick: number - time (in seconds) between *:DispatchCode()* calls, reduces amount of readfile operations
+* DispatchActive: boolean - whether dispatch thread is active, read only access recommended
+## Instance methods
+* :SendCode(code: string) -> boolean, executes specified code on bridge's executor instance, returns true if succeeded
+* :SendHeartbeat() -> boolean, writes heartbeat packet to communication file, returns true if succeeded, this method is not used yet
+* :StartDispatchThread() -> boolean, starts dispatch thread, call this if you want to create a bridge server, returns true if succeeded<br/>
+Note: this function yields until dispatch thread successfully dispatches initial code
+* :StopDispatchThread() -> nil, stops currently running dispatch thread, if its active<br/>
+Note: this function yields until dispatch thread finishes its execution
+* :GetPlayerUsername() -> string, returns player username associated with that bridge
+* :ReadData() -> table, returns current bridge packet
+* :GetLastPacketTime() -> number, returns last packet's sendTime (in seconds)
+* :WriteDataTable(dataTable: table) -> boolean, writes table to communication file, returns true if succeeded, shouldn't be used: use specific Send methods instead
+* :WritePacket(packetType: number, packetBody: string) -> boolean, writes packet to communication file, returns true if succeeded, shouldn't be used: use specific Send methods instead
+***
+packetType: number - Heartbeat = 0, CodeExecution = 1<br/>
+packetBody: string - Empty for heartbeat; code for code execution
+***
+* :DispatchCode() -> boolean, dispatches current packet if its code execution packet, returns true if succeeded, code is being executed in the same thread as this function
+* :CleanUp() -> nil, stops dispatch thread and deletes this bridge's communication file
