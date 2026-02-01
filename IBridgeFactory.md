@@ -17,7 +17,8 @@ Note: **This method should be called only once for a single executor instance! I
 ***
 dispatchTick - Time between code dispatch, reduces number of file reads (Optional, default: 0.5, cannot be <= 0)
 ***
-* :GetBridgeForPlayer(playerUsername: string) -> IBridge?, opens or creates(useless in that case) a bridge to communicate with other player instance, can return nil
+* :GetBridgeForPlayer(playerUsername: string) -> IBridge?, opens or creates(useless in that case) a bridge to communicate with other player instance, can return nil<br/>
+Note: bridges created using this function dont have dispatch thread
 * :GetPrefix() -> string, returns FilePrefix of that factory
 * :GetDirectoryName() -> string, returns DirectoryName
 * :FileNameToBridge(filename: string) -> string, returns path of filename in factory's bridges folder (Example: "IBridge_Bridges/ibridge_player.txt")
