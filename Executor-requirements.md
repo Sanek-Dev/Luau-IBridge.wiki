@@ -1,3 +1,3 @@
 ## Needed API
 First things first, this script requires some executor API functions (make sure your executor supports these): *cloneref*, *isfile*, *readfile*, *writefile*, *loadstring (properly made capability handling)*, *isfolder*, *makefolder*, *delfile*, *delfolder*.<br/>
-If you want to use encryption, then crypt library and its functions (*crypt.encrypt and crypt.decrypt*) are required.
+If you want to use encryption, then crypt library and its functions (*crypt.encrypt, crypt.decrypt and crypt.hash*) are required.
