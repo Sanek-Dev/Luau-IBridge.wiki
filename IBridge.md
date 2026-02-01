@@ -1,5 +1,6 @@
 ## Static methods
 * .new(factory: IBridgeFactory, fileName: string, dispatchTick: number?) - Creates a new bridge instance, you should use *IBridgeFactory:CreateBridge* or *IBridgeFactory:GetBridgeForPlayer* instead
+* .IsLatestPacket(packetTable: table) -> boolean, returns true if packetTable is a latest packet table
 ## Instance properties
 * Factory: IBridgeFactory - parent factory of that bridge
 * FileName: string - file name of this bridge's communication file
