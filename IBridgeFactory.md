@@ -1,16 +1,19 @@
 ## Instance properties
 * FilePrefix: string - prefix of communication file (default: "ibridge_")
 * DirectoryName: string - name of bridges folder (default: "IBridge_Bridges")
-* UseEncryption: boolean - whether communication files should be encrypted
-* EncryptionKey: string - encryption key (used in crypt.encrypt and crypt.decrypt)
+* UseEncryption: boolean - whether communication files should be encrypted and some info hashed (like players' names)
+* EncryptionKey: string - encryption key
+* HashAlgorithm: string - is an algorithm that used in hashing (default: "sha256")
 * AllBridges: array - all bridges created by that specific factory (bridges that were created using _:GetBridgeForPlayer_ are also listed in this array)
 ## Static methods
-* .new(useEncryption: boolean?, encryptionKey: string?, bridgesDirectoryName: string?, filenamePrefix: string?) - creates new IBridgeFactory instance, can return nil<br/>
+* .new(paramsTable: table?) - creates new IBridgeFactory instance, can return nil<br/>
 ***
-useEncryption - whether should encrypt bridges' communication files' content (Optional)<br/>
-encryptionKey - key used in encryption (Optional)<br/>
-bridgesDirectoryName - folder name of this factory's bridges (Optional)<br/>
-filenamePrefix - prefix of communication files (Optional)
+#### paramsTable (optional):
+* UseEncryption: boolean? - (Optional) Whether should encrypt data inside communication files and hash players' names (crypt lib support required), disabled by default, its recommended to enable this option
+* EncryptionKey: string - (Required if UseEncryption is true) secret key used in encryption, don't share this one
+* HashAlgorithm: string? - (Optional) If UseEncryption is true, then HashAlgorithm is an algorithm that is used in hashing, default: "sha256"
+* DirectoryName: string? - (Optional) Name of bridges folder (located in executor's workspace dir), default: "IBridge_Bridges"
+* FilePrefix: string? - (Optional) Prefix of communication files in bridges folder, default: "ibridge_"
 ## Instance methods
 * :CreateBridge(dispatchTick: number?) -> IBridge?, creates a new fresh bridge **created for current player and instance**, can return nil<br/>
 Note: **This method should be called only once for a single executor instance! Ignoring this can lead to undefined behavior.**
