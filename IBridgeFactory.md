@@ -5,7 +5,7 @@
 * EncryptionKey: string - encryption key (used in crypt.encrypt and crypt.decrypt)
 * AllBridges: array - all bridges created by that specific factory (bridges that were created using _:GetBridgeForPlayer_ are also listed in this array)
 ## Static methods
-* .new(useEncryption: boolean?, encryptionKey: string?, bridgesDirectoryName: string?, filenamePrefix: string?) - creates new IBridgeFactory instance<br/>
+* .new(useEncryption: boolean?, encryptionKey: string?, bridgesDirectoryName: string?, filenamePrefix: string?) - creates new IBridgeFactory instance, can return nil<br/>
 ***
 useEncryption - whether should encrypt bridges' communication files' content (Optional)<br/>
 encryptionKey - key used in encryption (Optional)<br/>
