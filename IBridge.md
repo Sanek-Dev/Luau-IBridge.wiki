@@ -9,6 +9,7 @@
 * DispatchThread: thread? - if *:StartDispatchThread()* was called, this is dispatch thread, read only access recommended
 * DispatchTick: number - time (in seconds) between *:DispatchCode()* calls, reduces amount of readfile operations
 * DispatchActive: boolean - whether dispatch thread is active, read only access recommended
+* Stats: table - this bridge's statistics table, shouldn't be used directly
 ## Instance methods
 Note: Keep in mind that SendY functions will do anything only if the host bridge has an active dispatch thread started using *IBridge:StartDispatchThread()*<br/>
 Also be sure to make so that :Send functions will be called from one thread, or synchronize it (for example, if two :SendCode get called at the same time, then there're race conditions)
@@ -28,3 +29,5 @@ packetBody: string - Empty for heartbeat; code for code execution
 ***
 * :DispatchCode() -> boolean, dispatches current packet if its code execution packet, returns true if succeeded, code is being executed in the same thread as this function
 * :CleanUp() -> nil, stops dispatch thread and deletes this bridge's communication file
+* :GetDispatchedPacketsCount() -> number, returns number of dispatched by this bridge packets (client bridges have this set to 0)
+* :GetSentPacketsCount() -> number, returns number of packets sent by this bridge
