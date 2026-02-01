@@ -17,7 +17,6 @@ Note: Keep in mind that SendY functions will do anything only if the host bridge
 Note: this function yields until dispatch thread successfully dispatches initial code
 * :StopDispatchThread() -> nil, stops currently running dispatch thread, if its active<br/>
 Note: this function yields until dispatch thread finishes its execution
-* :GetPlayerUsername() -> string, returns player username associated with that bridge
 * :ReadData() -> table, returns current bridge packet
 * :GetLastPacketTime() -> number, returns last packet's sendTime (in seconds)
 * :WriteDataTable(dataTable: table) -> boolean, writes table to communication file, returns true if succeeded, shouldn't be used: use specific Send methods instead
